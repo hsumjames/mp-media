@@ -1,0 +1,51 @@
+add_action('wp_head', function () {
+  $james = array('@type'=>'Person','@id'=>'https://hsumjames.com/#james','name'=>'James Hsu','alternateName'=>'Hsuperman','url'=>'https://hsumjames.com/about/','jobTitle'=>'Keynote speaker and author',
+    'sameAs'=>array('https://www.youtube.com/@hsumjames23','https://www.instagram.com/hsumjames23','https://www.tiktok.com/@hsumjames','https://x.com/hsumjames','https://vegasinc.com/news/2021/apr/01/40-under-40-james-hsu-co-founder-ceo-executive-pro/'),
+    'award'=>'Vegas Inc 40 Under 40 (2021)');
+  $book = array('@type'=>'Book','@id'=>'https://hsumjames.com/#book','name'=>'Mobilizing People: Rewrite Your Script','url'=>'https://hsumjames.com/book/','author'=>array('@id'=>'https://hsumjames.com/#james'),
+    'image'=>'https://hsumjames.com/wp-content/uploads/2026/08/mp-cover-spotlight.jpg','inLanguage'=>'en','description'=>'A 44-chapter workbook on mindset, communication, resilience and leadership.');
+  $graph = array();
+  if ( is_page('book') ) { $graph[] = $book; $graph[] = $james; }
+  elseif ( is_page('about') ) { $graph[] = $james; $graph[] = array('@type'=>'ProfilePage','@id'=>'https://hsumjames.com/about/#profile','url'=>'https://hsumjames.com/about/','name'=>'About James Hsu','mainEntity'=>array('@id'=>'https://hsumjames.com/#james')); }
+  elseif ( is_front_page() ) { $graph[] = $james; $graph[] = $book; }
+  elseif ( is_singular('post') ) {
+    $p = get_post(); $c = $p ? $p->post_content : '';
+    if ( preg_match('~youtube\.com/watch\?v=([A-Za-z0-9_-]{11})~', $c, $m) ) {
+      $vid = $m[1]; $slug = $p->post_name;
+      $vm = array(
+  'army-national-guard-recruiter-training' => array('Im_CEXwL9yA', 'Why the Army National Guard Hired James Hsu to Train Its Recruiters', '2026-09-01T13:10:02-07:00'),
+  'how-to-be-a-better-listener' => array('dYKdiYhkOBg', 'You talked. They didn\'t hear you. #shorts', '2026-10-29T12:00:51-07:00'),
+  'how-to-be-disciplined' => array('PD3NAGxhD5s', 'How to Be Disciplined Even When YouDon\\u2019t Feel Like It (Motivation Is a Liar)', '2026-09-24T10:56:38-07:00'),
+  'how-to-be-mentally-strong' => array('TnztwQ8K9DE', 'How to Be Mentally Strong When Life Gets Hard (Train It Like a Muscle)', '2026-10-05T15:02:52-07:00'),
+  'how-to-build-a-personal-brand' => array('Gg_mQhxmG6k', 'How to Build a Personal Brand (Even If You\'re Starting From Zero)', '2026-10-17T12:00:27-07:00'),
+  'how-to-deal-with-toxic-people' => array('bj8UiST40tA', 'How to Deal With Toxic People Who Try to Kill Your Dreams', '2026-10-19T12:00:13-07:00'),
+  'how-to-find-your-purpose-when-you-feel-lost' => array('aZJb12Snot4', 'How to Find Your Purpose When You Feel Lost (Do This First)', '2026-09-21T17:57:42-07:00'),
+  'how-to-get-out-of-your-comfort-zone' => array('Ug9_BDyxQPg', 'The comfort trap #shorts', '2026-10-28T12:00:56-07:00'),
+  'how-to-handle-rejection' => array('ey5iQualA7U', 'How to Handle Rejection So It Stops Controlling You', '2026-10-14T14:55:52-07:00'),
+  'how-to-overcome-the-fear-of-failure' => array('aUDkm6QG6E0', 'How to Overcome the Fear of Failure (Failure Is Just Data)', '2026-09-24T20:59:21-07:00'),
+  'how-to-overcome-the-fear-of-public-speaking' => array('H1yIBY44Pn8', 'How to Overcome the Fear of Public Speaking', '2026-10-15T19:32:32-07:00'),
+  'how-to-stop-caring-what-people-think' => array('ZKJbJTBZfjo', 'How to Stop Caring What People Think (Nobody\\u2019s Actually Watching)', '2026-09-22T13:43:59-07:00'),
+  'how-to-stop-procrastinating' => array('SbJra4bG7bM', 'How to Stop Procrastinating and Actually Start (The 2-Minute Rule)', '2026-09-29T20:43:11-07:00'),
+  'how-to-talk-to-anyone' => array('kx5_kRjRkxo', 'How to Talk to Anyone: 5 Habits That Make People Instantly Like You', '2026-09-09T21:19:20-07:00'),
+  'james-hsu-keynote-speaker' => array('6psOcy9hOpA', 'Meet James Hsu \\u2014 Keynote Speaker & Author of Mobilizing People (Speaker Reel)', '2026-08-12T13:25:13-07:00'),
+  'james-hsu-testimonials-reviews' => array('FZL0lyt8Rao', 'Real People, Real Rooms \\u2014 100+ Testimonials', '2026-08-31T20:20:39-07:00'),
+  'michael-caine-use-the-difficulty' => array('Or5B1RPonXU', 'Michael Caine (1933\\u20132026): The 3 Words That Built a Legend', '2026-12-02T12:04:30-08:00'),
+  'the-5-ls-of-life' => array('YkGulFQJQU0', 'The 5 L\'s: Lifestyle, Leverage, Love, Loyalty, Legacy', '2026-10-29T09:03:00-07:00'),
+  'warren-buffett-public-speaking' => array('JYoofJ_pfJo', 'Warren Buffett Was Terrified of Public Speaking. A $100 Class Changed Everything.', '2026-12-02T12:04:45-08:00'),
+  'womens-empowerment-speaker-testimonials' => array('H08nQMdZ0HQ', 'Women\'s Empowerment Speaker James Hsu \\u2014 Real Testimonials from Women Entrepreneurs', '2026-09-02T09:00:22-07:00'),
+      );
+      $name = get_the_title($p); $date = '';
+      if ( isset($vm[$slug]) && $vm[$slug][0] === $vid ) { $name = $vm[$slug][1]; $date = $vm[$slug][2]; }
+      elseif ( strtotime($p->post_date_gmt) >= strtotime('2026-12-01') ) { $date = get_post_time('c', true, $p); }
+      if ( $date ) {
+        $desc = has_excerpt($p) ? get_the_excerpt($p) : wp_trim_words(wp_strip_all_tags($c), 30);
+        $graph[] = array('@type'=>'VideoObject','@id'=>get_permalink($p).'#video','name'=>$name,'description'=>$desc,
+          'thumbnailUrl'=>array('https://i.ytimg.com/vi/'.$vid.'/hqdefault.jpg'),'uploadDate'=>$date,
+          'embedUrl'=>'https://www.youtube.com/embed/'.$vid,'contentUrl'=>'https://www.youtube.com/watch?v='.$vid,
+          'author'=>array('@id'=>'https://hsumjames.com/#james'));
+      }
+    }
+  }
+  if ( $graph ) { echo '<script type="application/ld+json">'.wp_json_encode(array('@context'=>'https://schema.org','@graph'=>$graph), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'."\n"; }
+}, 30);
+
